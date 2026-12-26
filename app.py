@@ -80,8 +80,8 @@ with many:
         st.download_button("Download the list", d.to_csv(index=False, float_format="%.4f").encode("utf-8-sig"), "reading_list.csv", "text/csv", on_click="ignore")
 
 with st.expander("How it works and where it fails"):
-    st.markdown(f"""- **Model.** SciBERT, fine-tuned on {len(PAST):,} titles and abstracts. An AI assistant had labelled them for the review.
-- **Quality.** Measured against the decisions of the AI assistant, not of a person. In cross-validation the AUC is 0.929. To find 95% of the relevant records, a person reads {READ:.0%} of the list. The other 5% are missed.
-- **Known errors.** About a third of the irrelevant records also get "Read it", because the cut-off is low: only 5% of the relevant ones may be missed. The model finds the topic well, but it often overlooks that one condition is missing. For example, it marks papers for reading that recognise stress from a wristband and not from the face, or that recognise only basic emotions.
+    st.markdown(f"""- **Model.** SPECTER2, a SciBERT trained further on citations between papers, fine-tuned on {len(PAST):,} titles and abstracts. An AI assistant had labelled them for the review.
+- **Quality.** Measured against the decisions of the AI assistant, not of a person. In cross-validation the AUC is 0.939. To find 95% of the relevant records, a person reads {READ:.0%} of the list. The other 5% are missed.
+- **Known errors.** About a quarter of the irrelevant records also get "Read it", because the cut-off is low: only 5% of the relevant ones may be missed. The model finds the topic well, but it often overlooks that one condition is missing. For example, it marks papers for reading that recognise stress from a wristband and not from the face, or that recognise only basic emotions.
 - **Limits.** One review question, only English, full abstracts. The model reads the first 2,200 characters of an abstract. It only suggests the order. A person makes the decision.
 - **Files.** An uploaded file stays in the memory of the server while the page is open. Do not upload anything confidential.""")
